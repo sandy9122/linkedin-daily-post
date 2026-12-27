@@ -20,6 +20,7 @@ INVENTED = re.compile(
     r"\b(when|whenever|every time) (i|we) (speak|talk|meet|work|chat|sit)\b"
     r"|\b(i|we)( have|'ve)?( recently| often| just| regularly)? (spoke|spoken|met|talked|helped|worked|seen|saw|audited)\b"
     r"|\b(clients?|leaders?|founders?|ceos?|owners?|customers?|partners?) (often |always )?(tell|told|ask|asked) (me|us)\b"
+    r"|\b(i|we) (often |always |regularly |frequently |keep |usually )?(see|seeing|hear|hearing|notice)\b"
     r"|\b(one of )?(my|our) (recent |own )?(clients?|customers?)\b|\bas (a|the) (founder|ceo)\b", re.I)
 MARKDOWN = re.compile(r"\*\*|__|`|^\s{0,3}#{1,6}\s|^\s*[-*+\u2022]\s|\[[^\]]+\]\([^)]+\)", re.M)
 
