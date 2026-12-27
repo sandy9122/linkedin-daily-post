@@ -103,7 +103,7 @@ def run(dry_run=False, draft_file=None, now=None):
             print(f"LinkedIn login is valid for about {days} more days.")
             if days <= cfg["token_warning_days"]:
                 open_issue("Re-authorize LinkedIn soon",
-                           "The LinkedIn login is about to expire. Run auth_linkedin.py and update the "
+                           "The LinkedIn login is about to expire. Get a new token and update the "
                            "secret. Steps are in README.md.")
         client = linkedin.Client(token, cfg["linkedin_version"])
         author = client.author(cfg)
@@ -116,7 +116,7 @@ def run(dry_run=False, draft_file=None, now=None):
     except linkedin.AuthError as e:
         print("LinkedIn login problem:", e)
         open_issue("LinkedIn login failed: please re-authorize",
-                   f"No post was made on {today}.\n\n{e}\n\nRun auth_linkedin.py and update the secret. "
+                   f"No post was made on {today}.\n\n{e}\n\nGet a new token and update the secret. "
                    "Steps are in README.md.")
         if not dry_run:
             save(log, **base, status="auth_failed")
