@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "date": "2026-12-28",
+    "topic": "Protecting customer data with AI tools",
+    "industry": "professional services",
+    "status": "posted",
+    "post_urn": "urn:li:share:7543061001915551744",
+    "first_line": "At Innovative AI Solutions, we see a recurring challenge: professional services firms want faster drafting and research, but few have controls in place to stop sensitive client records from leaking into public model training sets."
+  }
+]
