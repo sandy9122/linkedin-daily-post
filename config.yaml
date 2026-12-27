@@ -1,7 +1,7 @@
 # ---- SAFETY SWITCH ----
 # false = the daily run does nothing and manual runs only print a draft.
 # true  = it really posts to LinkedIn every day.
-publish_enabled: false
+publish_enabled: true
 
 # ---- TARGET ----
 target_type: person            # "person" or "organization"
@@ -11,7 +11,7 @@ person_urn: ""                 # leave empty: detected from the token automatica
 # Voice used in the prompt for each target
 voices:
   organization: "professional team voice"
-  person: "first-person founder voice"
+  person: "first-person voice of a team member at Innovative AI Solutions"
 
 timezone: Asia/Kolkata
 
