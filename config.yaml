@@ -1,0 +1,40 @@
+# ---- SAFETY SWITCH ----
+# false = the daily run does nothing and manual runs only print a draft.
+# true  = it really posts to LinkedIn every day.
+publish_enabled: false
+
+# ---- TARGET ----
+target_type: person            # "person" or "organization"
+organization_urn: "urn:li:organization:112413899"
+person_urn: ""                 # leave empty: detected from the token automatically
+
+# Voice used in the prompt for each target
+voices:
+  organization: "professional team voice"
+  person: "first-person founder voice"
+
+timezone: Asia/Kolkata
+
+# ---- GEMINI (free tier, no billing account) ----
+# Tried in order. If a model is retired or has no free quota, the next one is used.
+gemini_models:
+  - gemini-3.8-flash
+  - gemini-3.6-flash
+  - gemini-flash-latest
+
+# ---- LINKEDIN ----
+# YYYYMM. LinkedIn retires each version after about a year, so update it yearly.
+linkedin_version: "202611"
+token_warning_days: 10         # opens a GitHub Issue this many days before expiry
+
+# ---- CONTENT RULES ----
+min_words: 150
+max_words: 250
+min_hashtags: 2
+max_hashtags: 4
+block_statistics: true         # rejects "%", "studies show" etc. (likely invented numbers)
+banned_phrases:
+  - "In today's digital landscape"
+  - "Game changer"
+  - "Unlock the power"
+  - "Revolutionize your business"

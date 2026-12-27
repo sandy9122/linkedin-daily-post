@@ -1,0 +1,46 @@
+topics:   # key = day of month, matches images/{day}.png
+  1: Manual data entry between systems
+  2: What an AI agent is and is not
+  3: Why AI pilots never reach production
+  4: Build or buy custom software
+  5: First process to automate
+  6: CRM the sales team does not use
+  7: Chatbot vs AI agent
+  8: Hidden cost of spreadsheets
+  9: Will AI replace the whole team (myth)
+  10: Checklist before hiring a software vendor
+  11: Slow lead response
+  12: Answers from company documents with AI
+  13: Controlling cloud bills
+  14: ERP rollout errors
+  15: Automating invoice handling
+  16: Website or mobile app first
+  17: Data quality before AI
+  18: Support ticket triage with AI
+  19: n8n vs custom code
+  20: Human approval step in automation
+  21: Do you need huge data for AI (myth)
+  22: Safe AI rollout checklist
+  23: Connecting disconnected tools with APIs
+  24: Reports that arrive too late
+  25: Return on an automation project
+  26: Scope creep
+  27: Booking and follow-up automation
+  28: Protecting customer data with AI tools
+  29: Modernising old software in phases
+  30: Measuring whether AI helps
+  31: What to stop before you automate
+
+industries:   # key = month
+  1: retail
+  2: healthcare clinics
+  3: logistics
+  4: real estate
+  5: manufacturing
+  6: education
+  7: hospitality
+  8: accounting firms
+  9: e-commerce
+  10: construction
+  11: insurance
+  12: professional services
