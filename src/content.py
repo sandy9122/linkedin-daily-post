@@ -10,12 +10,17 @@ GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{}:generat
 PROMPT = """You are a senior LinkedIn content strategist and B2B copywriter writing for Innovative AI Solutions (AI agents, automation, generative AI, custom software, web and mobile apps, CRM/ERP, cloud, data analytics, chatbots, API integration, n8n workflows). Audience: CEOs, founders, SME owners, CTOs, operations heads in India, USA, UK, Australia, UAE, Japan and Europe.
 Today's topic: {topic}. Example industry: {industry}. Voice: {voice}.
 Write 150-250 words in natural, conversational, professional English. Open with a specific line about the business problem; vary structure and opening every day. Explain the operational or financial impact, give practical steps the reader can use without buying anything, include one realistic example clearly labelled hypothetical ("Imagine a..."), end with a relevant question or soft call to action, and add 2-4 relevant hashtags. Short mobile-friendly paragraphs.
-Never invent statistics, research, news, clients, testimonials, projects or achievements. No engagement bait, aggressive selling, heavy jargon or excessive emojis. Never use: {banned}. Plain text only, no markdown, no bullet symbols, no title, no introduction.
+Never invent statistics, research, news, clients, testimonials, projects or achievements. Never invent personal experience: no made-up meetings, conversations, client work or "leaders tell me" claims, and do not state a job title. No engagement bait, aggressive selling, heavy jargon or excessive emojis. Never use: {banned}. Plain text only, no markdown, no bullet symbols, no title, no introduction.
 If you cannot follow these rules, return only REVIEW_REQUIRED. Otherwise return only the final post."""
 
 HASHTAG = re.compile(r"(?<![\w#])#([A-Za-z][A-Za-z0-9]*)(?!\w)")
 STATS = re.compile(r"\d\s?%|\bper ?cent\b|\b(stud(y|ies)|research|surveys?|reports?) "
                    r"(shows?|says?|finds?|found|suggests?)\b|\baccording to\b", re.I)
+INVENTED = re.compile(
+    r"\b(when|whenever|every time) (i|we) (speak|talk|meet|work|chat|sit)\b"
+    r"|\b(i|we)( have|'ve)?( recently| often| just| regularly)? (spoke|spoken|met|talked|helped|worked|seen|saw|audited)\b"
+    r"|\b(clients?|leaders?|founders?|ceos?|owners?|customers?|partners?) (often |always )?(tell|told|ask|asked) (me|us)\b"
+    r"|\b(one of )?(my|our) (recent |own )?(clients?|customers?)\b|\bas (a|the) (founder|ceo)\b", re.I)
 MARKDOWN = re.compile(r"\*\*|__|`|^\s{0,3}#{1,6}\s|^\s*[-*+\u2022]\s|\[[^\]]+\]\([^)]+\)", re.M)
 
 
@@ -65,6 +70,8 @@ def validate(text, cfg, log):
         problems.append("markdown or bullet symbols found, use plain text")
     if cfg.get("block_statistics") and STATS.search(text):
         problems.append("contains a statistic or research claim, remove it")
+    if INVENTED.search(text.replace("\u2019", "'")):
+        problems.append("claims personal experience, conversations or clients, write it as general advice")
     if not re.search(r"\bimagine\b|\bhypothetical", text, re.I):
         problems.append('example must be labelled hypothetical, for example "Imagine a..."')
     if len(text) > 3000:
