@@ -105,7 +105,7 @@ class Tests(unittest.TestCase):
     def test_rules(self):
         bad = lambda t: content.validate(t, CFG, [])
         self.assertEqual(bad(GOOD), [])
-        for x in ("In today\u2019s digital landscape", "a game-changer", "saves 40%", "- item", "studies show", "When I speak with managing partners, they hesitate", "Founders often tell me this", "We helped a firm", "our client\u2019s team"):
+        for x in ("In today\u2019s digital landscape", "a game-changer", "saves 40%", "- item", "studies show", "When I speak with managing partners, they hesitate", "Founders often tell me this", "We helped a firm", "we see a recurring challenge", "our client\u2019s team"):
             self.assertTrue(bad(GOOD.replace("\n\nWhat", "\n" + x + "\n\nWhat")), x)
 
     def test_plan_and_images(self):
