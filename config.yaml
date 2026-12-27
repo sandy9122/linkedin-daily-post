@@ -11,7 +11,7 @@ person_urn: ""                 # leave empty: detected from the token automatica
 # Voice used in the prompt for each target
 voices:
   organization: "professional team voice"
-  person: "first-person voice of a team member at Innovative AI Solutions"
+  person: "first-person founder voice"
 
 timezone: Asia/Kolkata
 
