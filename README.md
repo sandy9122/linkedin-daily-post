@@ -24,21 +24,25 @@ Roz subah 9:00 AM IST ke aas-paas ek LinkedIn post: Gemini text likhta hai, `ima
 3. **Auth** tab > Authorized redirect URLs mein yeh add karo: `http://localhost:8765/callback`
 4. Wahin se Client ID aur Client Secret milenge.
 
-### 3. LinkedIn token (laptop par ek baar)
-Pehle `config.yaml` mein sahi `target_type` rakho, phir:
+### 3. LinkedIn token
+**Aasaan tareeka (browser mein, `person` target):**
+1. https://www.linkedin.com/developers/tools/oauth/token-generator kholo aur apna app chuno.
+2. `openid`, `profile`, `w_member_social` tick karo > **Request access token** > **Allow**.
+3. Token copy karke GitHub secret `LINKEDIN_ACCESS_TOKEN` mein daalo.
+
+**Dusra tareeka (laptop par script):** `config.yaml` mein sahi `target_type` rakho, phir:
 ```
 pip install -r requirements.txt
 python auth_linkedin.py
 ```
-Browser khulega, login karke **Allow** karo. Script secret ka naam aur value dono print karegi.
+Script secret ka naam aur value dono print karegi.
 
 ### 4. GitHub Secrets
 Repo > Settings > Secrets and variables > Actions > **New repository secret**
 
 - `GEMINI_API_KEY`
-- `LINKEDIN_CLIENT_ID`
-- `LINKEDIN_CLIENT_SECRET`
-- `LINKEDIN_REFRESH_TOKEN` **ya** `LINKEDIN_ACCESS_TOKEN` (jo script ne bataya)
+- `LINKEDIN_ACCESS_TOKEN` (ya `LINKEDIN_REFRESH_TOKEN`, agar script ne woh diya ho)
+- `LINKEDIN_CLIENT_ID` aur `LINKEDIN_CLIENT_SECRET`: refresh token ke saath zaroori. Access token ke saath optional, par inke bina expiry se pehle warning nahi milegi.
 
 Secrets kabhi code, issue ya chat mein mat daalo. Repo public hai.
 
@@ -54,7 +58,7 @@ LinkedIn refresh token sirf approved partner apps ko deta hai:
 - **Refresh token mila:** lagbhag 365 din chalega.
 - **Sirf access token mila:** lagbhag 60 din chalega, yaani har 2 mahine mein step 3 dobara.
 
-Expiry se 10 din pehle GitHub Issue khulega. Tab `python auth_linkedin.py` chalao, secret update karo, issue band karo.
+Expiry se 10 din pehle GitHub Issue khulega. Tab step 3 dobara karo, secret update karo, issue band karo.
 
 ## Pause
 - Actions > Daily LinkedIn post > `...` > **Disable workflow**, ya
