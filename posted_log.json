@@ -14,5 +14,13 @@
     "status": "posted",
     "post_urn": "urn:li:share:7543606434693853185",
     "first_line": "Replacing an entire core system all at once is usually a recipe for budget overruns, broken client workflows, and exhausted teams."
+  },
+  {
+    "date": "2026-12-30",
+    "topic": "Measuring whether AI helps",
+    "industry": "professional services",
+    "status": "posted",
+    "post_urn": "urn:li:share:7543996405548335104",
+    "first_line": "Many professional services firms deploy AI tools across their teams without establishing a clear baseline to track whether work is actually getting better or faster."
   }
 ]
