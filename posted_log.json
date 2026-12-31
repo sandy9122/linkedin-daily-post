@@ -22,5 +22,13 @@
     "status": "posted",
     "post_urn": "urn:li:share:7543996405548335104",
     "first_line": "Many professional services firms deploy AI tools across their teams without establishing a clear baseline to track whether work is actually getting better or faster."
+  },
+  {
+    "date": "2026-12-31",
+    "topic": "What to stop before you automate",
+    "industry": "professional services",
+    "status": "posted",
+    "post_urn": "urn:li:share:7544362912455503872",
+    "first_line": "Automating a messy workflow does not fix inefficiencies; it simply accelerates errors at scale."
   }
 ]
