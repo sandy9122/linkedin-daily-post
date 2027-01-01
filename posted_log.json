@@ -30,5 +30,13 @@
     "status": "posted",
     "post_urn": "urn:li:share:7544362912455503872",
     "first_line": "Automating a messy workflow does not fix inefficiencies; it simply accelerates errors at scale."
+  },
+  {
+    "date": "2027-01-01",
+    "topic": "Manual data entry between systems",
+    "industry": "retail",
+    "status": "posted",
+    "post_urn": "urn:li:share:7544730012923600896",
+    "first_line": "I view manual data transfer between systems as one of the quietest drains on retail profitability."
   }
 ]
