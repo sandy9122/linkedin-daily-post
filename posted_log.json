@@ -38,5 +38,13 @@
     "status": "posted",
     "post_urn": "urn:li:share:7544730012923600896",
     "first_line": "I view manual data transfer between systems as one of the quietest drains on retail profitability."
+  },
+  {
+    "date": "2027-01-02",
+    "topic": "What an AI agent is and is not",
+    "industry": "retail",
+    "status": "posted",
+    "post_urn": "urn:li:share:7545077639783329792",
+    "first_line": "Retailers frequently invest in customer-facing chatbots expecting autonomous operations, only to find their staff still manually fixing order mismatches behind the scenes."
   }
 ]
